@@ -199,6 +199,7 @@ saveButton.addEventListener("click", function() {
             else {
                 savedCardNames.push(cardName);
                 let sliderValues = getSliderValues(); 
+                sliderValues.sort((a, b) => a.frequency - b.frequency);
                 savedSeries.push(sliderValues);
                 abortController.abort();
                 saveCards.forEach((card) => {
