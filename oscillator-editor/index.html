@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Harmonics Editor</title>
+    <meta type="author" content="Taiki Vanderpool">
+    <meta name="description" content="Modify individual harmonics to test the effects that certain frequencies have on the sounds that they make up.">
+    <link rel="stylesheet" href="style.css">
+    <link rel="shortcut icon" href="#">
+    <script type="module" src="oscillator-editor.js" defer></script>
+
+</head>
+<body>
+    <header>
+        <div id="icon-wrapper">
+            <img id="icon" src="images/oscillator_editor_logo_small.png" alt="harmonics editor icon">
+        </div>
+        <h1>Harmonics Editor</h1>
+    </header>
+
+    <div id="helperButtons">
+        <button id="harmonicGuidelines">Guidelines</button>
+        <button id="frequencyChartButton">Frequencies</button>
+    </div>
+
+    <div id="helperGuides">
+    </div>
+
+    <main id="mainBorder">
+        <div id="harmonicsBox">
+        <!--this is where the forms for the actual sliders will go 
+        this html will be populated with a function using a template literal-->
+        </div>
+    </main> 
+
+    <div id="lowerButtons">
+        <button id="saveButton">Save Harmonics</button>
+        <button id="playStop">Play</button>
+    </div>
+
+
+    <div id="savedSounds">
+            <p class="saveCard">Sound 1</p>
+            <p class="saveCard">Sound 2</p>
+            <p class="saveCard">Sound 3</p>
+            <p class="saveCard">Sound 4</p>
+        </div>
+    <footer>
+        <p>&copy; 2026</p>
+    </footer>
+</body>
+</html>
