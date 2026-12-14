@@ -126,31 +126,7 @@ sliderBox.forEach((sliderBox) => {
 });
 
 
-//getting the harmonics text input boxes and changing the values of one data type 
-// in the slider or text box according to how the other changes
-const textBoxInputs = document.querySelectorAll(".numberInputs");
-textBoxInputs.forEach((textBox) => {
-// event listener for when the user changes something on one of the slider or text forms
-    textBox.addEventListener("input", (e) => {
-        //variables for the pairs of slider/text inputs based on what value they're supposed to track
-        const hertzInputs = e.target.form.querySelectorAll(".hertzInput")
-        const decibelInputs = e.target.form.querySelectorAll(".decibelInput")
 
-        //if one of the hertz inputs were changed, change the other acccordingly
-        if (e.target.className.includes("hertzInput")) {
-            hertzInputs.forEach((hertz) => {
-                hertz.value = e.target.value;
-            });
-        }
-
-        //if one of the decibel inputs were changed, change the other acccordingly
-        if (e.target.className.includes("decibelInput")) {
-            decibelInputs.forEach((hertz) => {
-                hertz.value = e.target.value;
-            });
-        }
-    });
-});
 
 
 
