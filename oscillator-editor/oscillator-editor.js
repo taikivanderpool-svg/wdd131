@@ -106,7 +106,6 @@ frequencyChartButton.addEventListener("click", (e) => {
 harmonicsBox.addEventListener("input", (e) => {
     //if one of the hertz inputs were changed, change the other acccordingly
     if (e.target.className.includes("hertzInput")) {
-        const form = e.target.form;
         let inputValue = e.target.value;
         const hertz = e.target.form.querySelectorAll(".hertzInput")
         hertz.forEach((hertzInput) => {
@@ -114,7 +113,6 @@ harmonicsBox.addEventListener("input", (e) => {
         });
     }
     if (e.target.className.includes("decibelInput")) {
-        const form = e.target.form;
         let inputValue = e.target.value;
         const hertz = e.target.form.querySelectorAll(".decibelInput")
         hertz.forEach((hertzInput) => {
