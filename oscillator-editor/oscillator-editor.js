@@ -37,6 +37,7 @@ for ( let i = 0; i < 4; i++){
     const baseHarmonics = {frequency: 250, decibels: -30}
     harmonicsBox.innerHTML += setHarmonicsSlider(baseHarmonics);
 }
+    harmonicsBox.innerHTML += `<button id="plus-icon"><img src="images/plus-icon.png" alt="plus symbol"></button>`
 
 
 
