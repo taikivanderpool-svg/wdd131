@@ -101,33 +101,28 @@ frequencyChartButton.addEventListener("click", (e) => {
     });
 
 
-//getting the harmonics sliders box and changing the values of one data type 
-// in the slider or text box according to how the other changes
-const sliderBox = document.querySelectorAll(".harmonicSlidersBox");
-sliderBox.forEach((sliderBox) => {
-// event listener for when the user changes something on one of the slider or text forms
-    sliderBox.addEventListener("input", (e) => {
-        //variables for the pairs of slider/text inputs based on what value they're supposed to track
-        const hertzInputs = e.target.form.querySelectorAll(".hertzInput")
-        const decibelInputs = e.target.form.querySelectorAll(".decibelInput")
-        //if one of the hertz inputs were changed, change the other acccordingly
-        if (e.target.className.includes("hertzInput")) {
-            hertzInputs.forEach((hertz) => {
-                hertz.value = e.target.value;
-            });
-        }
-        //if one of the decibel inputs were changed, change the other acccordingly
-        if (e.target.className.includes("decibelInput")) {
-            decibelInputs.forEach((hertz) => {
-                hertz.value = e.target.value;
-            });
-        }
-    });
+//if any of the forms of the harmonics box recieves input, change the slider/text input pair values 
+//to have the same value
+harmonicsBox.addEventListener("input", (e) => {
+    //if one of the hertz inputs were changed, change the other acccordingly
+    if (e.target.className.includes("hertzInput")) {
+        const form = e.target.form;
+        let inputValue = e.target.value;
+        const hertz = e.target.form.querySelectorAll(".hertzInput")
+        hertz.forEach((hertzInput) => {
+            hertzInput.value = inputValue;
+        });
+    }
+    if (e.target.className.includes("decibelInput")) {
+        const form = e.target.form;
+        let inputValue = e.target.value;
+        const hertz = e.target.form.querySelectorAll(".decibelInput")
+        hertz.forEach((hertzInput) => {
+            hertzInput.value = inputValue;
+        });
+    }
+
 });
-
-
-
-
 
 
 
