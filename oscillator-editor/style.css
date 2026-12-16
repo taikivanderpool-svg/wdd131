@@ -149,11 +149,27 @@ accent-color: #BA2D0B;
     margin: 10px;
 }
 
+#plus-icon{ 
+    width: 120px;
+    max-width: 120px;
+    min-width: 120px;
+    border: none;
+    background-color: #F4F4F9;
+}
+
+#plus-icon img{
+    width: 100%;
+    border-radius: 100%;
+}
+
+#plus-icon img:hover{
+    background-color: #243B4A;
+}
+
 #lowerButtons{
     display: flex;
     justify-self: center;
     margin: 30px auto;
-
 }
 
 #lowerButtons button{
