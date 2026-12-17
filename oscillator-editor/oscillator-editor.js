@@ -29,8 +29,6 @@ const savedCardNames = [];
 //list of lists of objects containing the harmonics for a series of harmonics that were saved
 const savedSeries = [];
 
-//this loading variable is used to signal that the program is loading a previously saved sound
-
 
 //populating the slider box with sliders for base harmonics on startup
 const baseHarmonics = [{frequency: 250, decibels: -30}, {frequency: 250, decibels: -30}, 
@@ -111,6 +109,7 @@ harmonicsBox.addEventListener("input", (e) => {
             hertzInput.value = inputValue;
         });
     }
+    //if one of the decibel inputs were changed, change the other acccordingly
     if (e.target.className.includes("decibelInput")) {
         let inputValue = e.target.value;
         const hertz = e.target.form.querySelectorAll(".decibelInput")
@@ -118,8 +117,24 @@ harmonicsBox.addEventListener("input", (e) => {
             hertzInput.value = inputValue;
         });
     }
-
 });
+
+
+//if the plus icon button was clicked, add another harmonic slider
+harmonicsBox.addEventListener("click", (e) => {
+    const plusIcon = document.getElementById("plus-icon")
+    const addSlider = () => {
+        plusIcon?.remove();
+        harmonicsBox.innerHTML += setHarmonicsSlider({frequency: 250, decibels: -30});
+        harmonicsBox.innerHTML += `<button id="plus-icon"><img id="plus-image" src="images/plus-icon.png" alt="plus symbol"></button>`;
+    }
+    if (e.target.id == "plus-icon") {
+        addSlider();
+    }
+    else if (e.target.id == "plus-image") {
+        addSlider();
+    }
+})
 
 
 
