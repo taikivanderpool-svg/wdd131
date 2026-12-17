@@ -105,7 +105,7 @@ export function stopOscillators(objects, audiocontext) {
 
 export function setHarmonicsBox(objects) {
     const harmonicsBox = document.querySelector("#harmonicsBox"); 
-    const plusIcon = `<button id="plus-icon"><img src="images/plus-icon.png" alt="plus symbol"></button>`
+    const plusIcon = `<button id="plus-icon"><img id="plus-image" src="images/plus-icon.png" alt="plus symbol"></button>`
     harmonicsBox.innerHTML = ""; 
     objects.forEach(object => {
         harmonicsBox.innerHTML += setHarmonicsSlider(object);
