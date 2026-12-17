@@ -218,10 +218,7 @@ saveCards.forEach((soundCard) => {
         if (soundCard.style.backgroundColor == "rgb(36, 59, 74)") {
             if (savedCardNames.includes(selectedCardName)) {
                 let selectedSeries = savedSeries[savedCardNames.indexOf(selectedCardName)];
-                harmonicsBox.innerHTML = "";
-                selectedSeries.forEach((harmonic) => {
-                    harmonicsBox.innerHTML += setHarmonicsSlider(harmonic);
-                });
+                setHarmonicsBox(selectedSeries);
             }
         }
     });
