@@ -125,8 +125,8 @@ harmonicsBox.addEventListener("click", (e) => {
     const plusIcon = document.getElementById("plus-icon")
     const addSlider = () => {
         plusIcon?.remove();
-        harmonicsBox.innerHTML += setHarmonicsSlider({frequency: 250, decibels: -30});
-        harmonicsBox.innerHTML += `<button id="plus-icon"><img id="plus-image" src="images/plus-icon.png" alt="plus symbol"></button>`;
+        harmonicsBox.insertAdjacentHTML("beforeend", setHarmonicsSlider({frequency: 250, decibels: -30}));
+        harmonicsBox.insertAdjacentHTML("beforeend", `<button id="plus-icon"><img id="plus-image" src="images/plus-icon.png" alt="plus symbol"></button>`);
     }
     if (e.target.id == "plus-icon") {
         addSlider();
