@@ -8,7 +8,7 @@ export function setHarmonicsSlider(harmonic){
         <input type="range" min="0" max="4000" value="${harmonic.frequency}" 
         class="slider hertzSlider hertzInput" aria-label="Hertz slider">
 
-        <input type="range" min="-60" max="0" value="${harmonic.decibel}" 
+        <input type="range" min="-60" max="0" value="${harmonic.decibels}" 
         class="slider decibelSlider decibelInput" aria-label="Decibel Slider">
 
         <label class="numberInputs hertzValue">
