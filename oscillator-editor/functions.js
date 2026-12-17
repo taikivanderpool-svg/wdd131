@@ -99,4 +99,17 @@ export function stopOscillators(objects, audiocontext) {
 } 
 
 
+//this function takes in a list of frequency/decibel objects [{frequency: #, decibels: #}, ...], 
+// clers the HTML of the harmonicsBox, calls the setHarmonicSlider() method a number of times equal to 
+//the number of objects, and then adds the plus icon to the harmonicsBox at the end 
+
+export function setHarmonicsBox(objects) {
+    const harmonicsBox = document.querySelector("#harmonicsBox"); 
+    const plusIcon = `<button id="plus-icon"><img src="images/plus-icon.png" alt="plus symbol"></button>`
+    harmonicsBox.innerHTML = ""; 
+    objects.forEach(object => {
+        harmonicsBox.innerHTML += setHarmonicsSlider(object);
+    });
+    harmonicsBox.innerHTML += plusIcon;
+}
 
