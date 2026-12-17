@@ -1,6 +1,6 @@
 import {setHarmonicsSlider} from "./functions.js";
 import {getSliderValues} from "./functions.js";
-import {decibelsToGain} from "./functions.js";
+import {setHarmonicsBox} from "./functions.js";
 import {convertToOscillatorGain} from "./functions.js";
 import {startOscillators} from "./functions.js";
 import {stopOscillators} from "./functions.js";
@@ -33,12 +33,10 @@ const savedSeries = [];
 
 
 //populating the slider box with sliders for base harmonics on startup
-for ( let i = 0; i < 4; i++){
-    const baseHarmonics = {frequency: 250, decibels: -30}
-    harmonicsBox.innerHTML += setHarmonicsSlider(baseHarmonics);
-}
-    harmonicsBox.innerHTML += `<button id="plus-icon"><img src="images/plus-icon.png" alt="plus symbol"></button>`
+const baseHarmonics = [{frequency: 250, decibels: -30}, {frequency: 250, decibels: -30}, 
+    {frequency: 250, decibels: -30}, {frequency: 250, decibels: -30}]
 
+setHarmonicsBox(baseHarmonics);
 
 
 // setting the display box to the harmonics guidelines when the harmonic guideline button is clicked
