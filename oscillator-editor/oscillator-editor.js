@@ -29,6 +29,10 @@ const savedCardNames = [];
 //list of lists of objects containing the harmonics for a series of harmonics that were saved
 const savedSeries = [];
 
+//this variable will tell the event listener if the audio is playing. if it is playing it will resset the 
+//oscillators and vice versa
+let playing = false;
+
 
 //populating the slider box with sliders for base harmonics on startup
 const baseHarmonics = [{frequency: 250, decibels: -30}, {frequency: 250, decibels: -30}, 
@@ -138,9 +142,7 @@ harmonicsBox.addEventListener("click", (e) => {
 
 
 
-//this variable will tell the event listener if the audio is playing. if it is playing it will resset the 
-//oscillators and vice versa
-let playing = false;
+
 const audiocontext = new AudioContext();
 let sliderValues = getSliderValues();
 let oscillators = convertToOscillatorGain(sliderValues, audiocontext);
